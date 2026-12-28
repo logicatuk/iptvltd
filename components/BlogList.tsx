@@ -6,8 +6,10 @@ import Image from 'next/image';
 import { Search, Calendar, Clock, ArrowRight, BookOpen, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { BlogPost } from '@/lib/types';
 
+export type BlogPostSummary = Omit<BlogPost, 'content'>;
+
 interface BlogListProps {
-  posts: BlogPost[];
+  posts: BlogPostSummary[];
 }
 
 const POSTS_PER_PAGE = 15;

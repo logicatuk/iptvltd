@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { SITE_CONFIG, PRICING_PLANS, CONNECTION_PRICING_MATRIX } from '@/lib/config';
 import { INSTALLATION_GUIDES } from '@/lib/guides';
+import { BLOG_POSTS } from '@/lib/blog';
+import { FAQ_ITEMS } from '@/lib/faq';
 
 export const dynamic = 'force-static';
 
@@ -18,11 +20,23 @@ export async function GET() {
     (guide) => `- [${guide.title}](${baseUrl}/installation-guides/${guide.slug}) (${guide.device}): ${guide.description}`
   ).join('\n');
 
+  const featuredArticles = BLOG_POSTS.slice(0, 15)
+    .map((post) => `- [${post.title}](${baseUrl}/blog/${post.slug}) (${post.category})`)
+    .join('\n');
+
+  const topFaqs = FAQ_ITEMS.slice(0, 5)
+    .map((faq) => `- **${faq.question}** ${faq.answer}`)
+    .join('\n');
+
   const content = `# ${SITE_CONFIG.name}
 
 > ${SITE_CONFIG.description}
 
 ${SITE_CONFIG.name} provides 4K UHD & FHD IPTV streaming across the United States, United Kingdom, Canada, Europe, and worldwide, with multi-connection subscriptions (1 to 5 devices simultaneously), instant activation, 25,000+ live channels, live sports & PPV, and 120,000+ VOD movies and series.
+
+## AI Knowledge Endpoints
+- [Full Knowledge Base (llms-full.txt)](${baseUrl}/llms-full.txt): Complete USD multi-connection matrix, device setup steps, FAQs, and 2026 streaming/player guides.
+- [XML Sitemap](${baseUrl}/sitemap.xml): Complete index of ${BLOG_POSTS.length}+ tutorials, catalog pages, and service routes.
 
 ## Contact & Business Details
 - **Brand**: ${SITE_CONFIG.name} (${SITE_CONFIG.legalName})
@@ -42,13 +56,19 @@ ${SITE_CONFIG.name} provides 4K UHD & FHD IPTV streaming across the United State
 - [TV Series Catalog](${baseUrl}/series): On-demand seasons and episodes.
 - [Reseller Program](${baseUrl}/resellers): Credit panels and white-label partner packages.
 - [FAQ](${baseUrl}/faq): Answers on activations, multi-screen connections, payment methods, and troubleshooting.
-- [Blog & Tutorials](${baseUrl}/blog): Setup walkthroughs and streaming optimization guides.
+- [Blog & Tutorials](${baseUrl}/blog): ${BLOG_POSTS.length}+ setup walkthroughs, 2026 series/film reviews, and IPTV player guides.
 
 ## Subscription Pricing (USD)
 ${pricingLines}
 
 ## Device Setup Guides
 ${guideLines}
+
+## Featured 2026 Guides & Reviews
+${featuredArticles}
+
+## Frequently Asked Questions (Summary)
+${topFaqs}
 
 ## Policies & Legal
 - [Privacy Policy](${baseUrl}/privacy-policy)

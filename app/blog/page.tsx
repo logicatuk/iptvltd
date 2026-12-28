@@ -14,6 +14,8 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export default function BlogIndexPage() {
+  const postSummaries = BLOG_POSTS.map(({ content: _content, ...summary }) => summary);
+
   return (
     <div className="min-h-screen py-6 sm:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -36,7 +38,7 @@ export default function BlogIndexPage() {
         </div>
 
         {/* Interactive Blog List with Search, Filters & Fast Pagination */}
-        <BlogList posts={BLOG_POSTS} />
+        <BlogList posts={postSummaries} />
       </div>
     </div>
   );

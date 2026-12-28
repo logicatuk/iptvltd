@@ -124,8 +124,8 @@ export default function HomePage({
 
   return (
     <div className="flex flex-col w-full overflow-hidden">
-      {/* 1. HERO SECTION & HERO SEARCH */}
-      <section className="relative w-full min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center pt-8 sm:pt-14 pb-16 px-4 sm:px-6 lg:px-8 bg-[#0B0F19] overflow-hidden">
+      {/* 1. HERO SECTION */}
+      <section className="relative w-full min-h-[520px] sm:min-h-[600px] flex flex-col items-center justify-center py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#0B0F19] overflow-hidden">
         {/* Cinematic Backdrop Image (hiroweb.jpg) with Dark Gradients */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -133,23 +133,23 @@ export default function HomePage({
             alt="iptvltd IPTV — Premium 4K Live TV, Sports & Streaming Showcase"
             fill
             priority
-            className="object-cover object-center opacity-50 sm:opacity-55"
+            className="object-cover object-center opacity-55 sm:opacity-60"
           />
           {/* Radial & linear overlays for clear background visibility + crisp text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/85 via-[#0B0F19]/65 to-[#0B0F19]/95" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/80 via-[#0B0F19]/60 to-[#0B0F19]/90" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(85,30,144,0.28),transparent_75%)]" />
         </div>
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
+        {/* Hero Content (Concise 4-element layout) */}
+        <div className="relative z-10 max-w-3xl mx-auto text-center space-y-5 sm:space-y-6">
           {/* Live Status Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs text-white shadow-lg">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#c084fc] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs text-white shadow-lg">
+            <span className="w-2 h-2 rounded-full bg-[#c084fc] animate-pulse" />
             <span className="font-bold text-white">{t.hero.badge}</span>
           </div>
 
           {/* H1 Headline */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.2] sm:leading-[1.15] drop-shadow-md">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.12] drop-shadow-md">
             {t.hero.titleLine1}{' '}
             <span className="bg-gradient-to-r from-[#c084fc] via-[#a875e6] to-white bg-clip-text text-transparent">
               {t.hero.titleGradient}
@@ -157,72 +157,40 @@ export default function HomePage({
           </h1>
 
           {/* Supporting Text */}
-          <p className="text-base sm:text-lg md:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
+          <p className="text-sm sm:text-lg text-slate-200 max-w-xl mx-auto leading-relaxed drop-shadow-sm">
             {t.hero.description}
           </p>
 
           {/* Hero Call to Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
             <a
               href="#pricing"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#551e90] to-[#6a3ba2] hover:from-[#6a3ba2] hover:to-[#7b49b8] text-white font-black text-base transition-all shadow-xl shadow-[#551e90]/40 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#551e90] to-[#6a3ba2] hover:from-[#6a3ba2] hover:to-[#7b49b8] text-white font-black text-sm sm:text-base transition-all shadow-xl shadow-[#551e90]/40 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-5 h-5 text-white" />
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               <span>{t.hero.primaryCta}</span>
             </a>
 
             <Link
               href="/free-trial"
-              className="group w-full sm:w-auto px-7 py-4 rounded-xl bg-white/95 hover:bg-[#551e90] text-slate-900 hover:text-white font-bold text-base transition-all border border-white/30 hover:border-[#6a3ba2] flex items-center justify-center gap-2 shadow-lg"
+              className="group w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/95 hover:bg-[#551e90] text-slate-900 hover:text-white font-bold text-sm sm:text-base transition-all border border-white/30 hover:border-[#6a3ba2] flex items-center justify-center gap-2 shadow-lg"
             >
-              <Zap className="w-5 h-5 text-[#551e90] group-hover:text-white transition-colors" />
+              <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-[#551e90] group-hover:text-white transition-colors" />
               <span>{t.homeConversion.freeTrialCta}</span>
             </Link>
           </div>
 
-          <div className="pt-1">
-            <a
-              href={SITE_CONFIG.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white underline underline-offset-4 decoration-[#c084fc]/70 hover:decoration-white transition-colors"
-            >
-              <MessageSquare className="w-4 h-4 text-[#c084fc]" />
-              <span>{t.homeConversion.whatsappHelp}</span>
-            </a>
-          </div>
-
-          {/* Trust Checklist below CTA */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-4 text-xs sm:text-sm text-slate-200 font-medium">
+          {/* Compact Trust Strip */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-xs text-slate-100 font-semibold">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#c084fc]" /> {t.hero.trust1}
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#c084fc]" /> {t.hero.trust1}
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#c084fc]" /> {t.hero.trust2}
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#c084fc]" /> {t.hero.trust2}
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#c084fc]" /> {t.hero.trust3}
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#c084fc]" /> {t.hero.trust3}
             </span>
-          </div>
-
-          {/* Quick Stats Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-6 text-center">
-            <div className="p-3 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/20 shadow-lg">
-              <p className="text-xl sm:text-2xl font-black text-[#551e90]">{t.hero.statChannels}</p>
-              <p className="text-[11px] text-slate-600 mt-0.5">{t.hero.statChannelsLabel}</p>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/20 shadow-lg">
-              <p className="text-xl sm:text-2xl font-black text-slate-900">{t.hero.statVod}</p>
-              <p className="text-[11px] text-slate-600 mt-0.5">{t.hero.statVodLabel}</p>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/20 shadow-lg">
-              <p className="text-xl sm:text-2xl font-black text-amber-600">{t.hero.statUptime}</p>
-              <p className="text-[11px] text-slate-600 mt-0.5">{t.hero.statUptimeLabel}</p>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/20 shadow-lg">
-              <p className="text-xl sm:text-2xl font-black text-[#6a3ba2]">{t.hero.statActivation}</p>
-              <p className="text-[11px] text-slate-600 mt-0.5">{t.hero.statActivationLabel}</p>
-            </div>
           </div>
         </div>
       </section>

@@ -1,12 +1,52 @@
+export type CountryCode =
+  | 'US'
+  | 'CA'
+  | 'UK'
+  | 'DE'
+  | 'FR'
+  | 'ES'
+  | 'IT'
+  | 'NL'
+  | 'PT'
+  | 'SE'
+  | 'SA'
+  | 'AE'
+  | 'EG'
+  | 'MA'
+  | 'TR'
+  | 'IN'
+  | 'PK'
+  | 'MX'
+  | 'BR'
+  | 'AR';
+
+export type ChannelCategory =
+  | 'Sports'
+  | 'Local TV'
+  | 'Movies'
+  | 'Entertainment'
+  | 'News'
+  | 'Kids'
+  | 'Documentary'
+  | 'PPV';
+
+export interface CountrySummary {
+  code: CountryCode;
+  name: string;
+  flag: string;
+  channelCount: number;
+  countLabel: string;
+  highlights: string;
+}
+
 export interface DirectoryChannel {
   id: string;
   number: number;
   name: string;
-  logo: string;
   country: string;
-  countryCode: 'US' | 'UK' | 'CA' | 'FR' | 'ES' | 'GL';
+  countryCode: CountryCode;
   countryFlag: string;
-  category: 'Sports' | 'Entertainment' | 'News' | 'Movies' | 'Kids' | 'Documentary' | 'PPV';
+  category: ChannelCategory;
   quality: '4K' | 'FHD' | 'HD';
   fps: number;
   currentProgram: string;
@@ -16,585 +56,190 @@ export interface DirectoryChannel {
   isPopular?: boolean;
 }
 
-export const CHANNEL_DIRECTORY: DirectoryChannel[] = [
-  // --- USA SPORTS ---
-  {
-    id: 'us-espn-4k',
-    number: 101,
-    name: 'ESPN 4K UHD',
-    logo: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'SportsCenter Live with Scott Van Pelt',
-    nextProgram: 'Monday Night Countdown',
-    airTime: '20:00 - 22:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-espn2-hd',
-    number: 102,
-    name: 'ESPN 2 HD',
-    logo: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Sports',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'College Football Live',
-    nextProgram: 'Around the Horn',
-    airTime: '17:00 - 18:30',
-    language: 'English',
-  },
-  {
-    id: 'us-fs1-4k',
-    number: 103,
-    name: 'Fox Sports 1 (FS1) 4K',
-    logo: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'MLB on FOX: Live Postseason Coverage',
-    nextProgram: 'Speak Live with Joy Taylor',
-    airTime: '19:30 - 22:30',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-nfl-network-4k',
-    number: 104,
-    name: 'NFL Network 4K UHD',
-    logo: 'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'NFL GameDay Live & Game Highlights',
-    nextProgram: 'Good Morning Football Overtime',
-    airTime: '18:00 - 21:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-nfl-redzone-60fps',
-    number: 105,
-    name: 'NFL RedZone 60FPS',
-    logo: 'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Every Touchdown from Every Game Live with Scott Hanson',
-    nextProgram: 'RedZone Sunday Wrap-Up',
-    airTime: '13:00 - 20:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-nba-tv-hd',
-    number: 106,
-    name: 'NBA TV HD 60FPS',
-    logo: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Sports',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'NBA GameTime: Live Look-ins & Highlights',
-    nextProgram: 'Inside the NBA Analysis',
-    airTime: '19:00 - 22:00',
-    language: 'English',
-  },
-  {
-    id: 'us-bein-sports-usa',
-    number: 107,
-    name: 'beIN Sports USA HD',
-    logo: 'https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Sports',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'Ligue 1 McDonald: PSG vs Marseille Live',
-    nextProgram: 'The Xtra Football Analysis',
-    airTime: '20:45 - 22:45',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-cbs-sports-network',
-    number: 108,
-    name: 'CBS Sports Network HD',
-    logo: 'https://images.unsplash.com/photo-1521537634581-0dced2fee2ef?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Sports',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'UEFA Champions League Today Post-Match',
-    nextProgram: 'College Basketball Special',
-    airTime: '18:00 - 20:00',
-    language: 'English',
-  },
-
-  // --- UK & EUROPEAN SPORTS ---
-  {
-    id: 'uk-sky-sports-premier-league',
-    number: 201,
-    name: 'Sky Sports Premier League 4K',
-    logo: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=200&auto=format&fit=crop&q=80',
-    country: 'United Kingdom',
-    countryCode: 'UK',
-    countryFlag: '🇬🇧',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Super Sunday: Arsenal vs Manchester City Live',
-    nextProgram: 'Monday Night Football with Gary Neville',
-    airTime: '16:00 - 18:30',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'uk-sky-sports-f1-4k',
-    number: 202,
-    name: 'Sky Sports F1 4K UHD',
-    logo: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=200&auto=format&fit=crop&q=80',
-    country: 'United Kingdom',
-    countryCode: 'UK',
-    countryFlag: '🇬🇧',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Formula 1 Grand Prix: Live Qualifying & Practice',
-    nextProgram: 'Ted Notebook Analysis',
-    airTime: '14:00 - 16:30',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'uk-tnt-sports-1-4k',
-    number: 203,
-    name: 'TNT Sports 1 Ultimate 4K',
-    logo: 'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=200&auto=format&fit=crop&q=80',
-    country: 'United Kingdom',
-    countryCode: 'UK',
-    countryFlag: '🇬🇧',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'UEFA Champions League Live Group Stage',
-    nextProgram: 'Champions League Goals Show',
-    airTime: '19:45 - 22:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'uk-tnt-sports-box-office',
-    number: 204,
-    name: 'TNT Sports Box Office PPV',
-    logo: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=200&auto=format&fit=crop&q=80',
-    country: 'United Kingdom',
-    countryCode: 'UK',
-    countryFlag: '🇬🇧',
-    category: 'PPV',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Heavyweight Championship Boxing Main Card',
-    nextProgram: 'Post-Fight Press Conference',
-    airTime: '21:00 - 02:00',
-    language: 'English',
-    isPopular: true,
-  },
-
-  // --- USA BROADCAST NETWORKS ---
-  {
-    id: 'us-abc-newyork',
-    number: 301,
-    name: 'ABC (WABC New York) HD',
-    logo: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Entertainment',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'Good Morning America & World News Tonight',
-    nextProgram: 'Grey Anatomy Season Premiere',
-    airTime: '18:30 - 20:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-cbs-newyork',
-    number: 302,
-    name: 'CBS (WCBS New York) HD',
-    logo: 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Entertainment',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: '60 Minutes Live Report',
-    nextProgram: 'The Late Show with Stephen Colbert',
-    airTime: '19:00 - 20:00',
-    language: 'English',
-  },
-  {
-    id: 'us-nbc-newyork',
-    number: 303,
-    name: 'NBC (WNBC New York) 4K',
-    logo: 'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Entertainment',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Sunday Night Football on NBC Live',
-    nextProgram: 'The Tonight Show Starring Jimmy Fallon',
-    airTime: '20:15 - 23:30',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-fox-newyork',
-    number: 304,
-    name: 'FOX (WNYW New York) HD',
-    logo: 'https://images.unsplash.com/photo-1533518463841-d62e1fc91373?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Entertainment',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'FOX NFL Sunday Pre-Game Show',
-    nextProgram: 'The Masked Singer New Episode',
-    airTime: '12:00 - 13:00',
-    language: 'English',
-  },
-
-  // --- MOVIES & PREMIUM CINEMA ---
-  {
-    id: 'us-hbo-east-4k',
-    number: 401,
-    name: 'HBO East 4K UHD',
-    logo: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Movies',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'House of the Dragon 4K HDR',
-    nextProgram: 'The Last of Us Part II Exclusive Premiere',
-    airTime: '21:00 - 22:15',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-cinemax-hd',
-    number: 402,
-    name: 'Cinemax Action HD',
-    logo: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Movies',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'John Wick: Chapter 4',
-    nextProgram: 'Mad Max: Fury Road',
-    airTime: '20:00 - 22:45',
-    language: 'English',
-  },
-  {
-    id: 'us-showtime-4k',
-    number: 403,
-    name: 'Showtime 4K East',
-    logo: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Movies',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Yellowjackets Season Finale',
-    nextProgram: 'Billions Extended Edition',
-    airTime: '21:00 - 22:00',
-    language: 'English',
-  },
-  {
-    id: 'us-starz-4k',
-    number: 404,
-    name: 'Starz Cinema 4K',
-    logo: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Movies',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Spider-Man: Across the Spider-Verse',
-    nextProgram: 'Outlander Exclusive Episode',
-    airTime: '19:15 - 21:35',
-    language: 'English',
-    isPopular: true,
-  },
-
-  // --- NEWS & CURRENT AFFAIRS ---
-  {
-    id: 'us-cnn-hd',
-    number: 501,
-    name: 'CNN HD Live',
-    logo: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'News',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'The Situation Room with Wolf Blitzer',
-    nextProgram: 'Anderson Cooper 360',
-    airTime: '18:00 - 20:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-fox-news-hd',
-    number: 502,
-    name: 'Fox News Channel HD',
-    logo: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'News',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'The Five Live Panel Discussion',
-    nextProgram: 'Hannity Tonight',
-    airTime: '17:00 - 18:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-msnbc-hd',
-    number: 503,
-    name: 'MSNBC HD',
-    logo: 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'News',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'Deadline: White House with Nicolle Wallace',
-    nextProgram: 'The Rachel Maddow Show',
-    airTime: '16:00 - 18:00',
-    language: 'English',
-  },
-  {
-    id: 'uk-bbc-news-4k',
-    number: 504,
-    name: 'BBC News HD International',
-    logo: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=200&auto=format&fit=crop&q=80',
-    country: 'United Kingdom',
-    countryCode: 'UK',
-    countryFlag: '🇬🇧',
-    category: 'News',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'BBC World News America Live',
-    nextProgram: 'HARDtalk with Stephen Sackur',
-    airTime: '19:00 - 20:00',
-    language: 'English',
-  },
-
-  // --- KIDS & FAMILY ---
-  {
-    id: 'us-disney-channel-4k',
-    number: 601,
-    name: 'Disney Channel 4K',
-    logo: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Kids',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Moana: Animated Sing-Along',
-    nextProgram: 'Big City Greens Family Marathon',
-    airTime: '17:00 - 18:45',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-cartoon-network-hd',
-    number: 602,
-    name: 'Cartoon Network HD',
-    logo: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Kids',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'Teen Titans Go! Non-Stop Episodes',
-    nextProgram: 'The Amazing World of Gumball',
-    airTime: '16:00 - 18:00',
-    language: 'English',
-  },
-  {
-    id: 'us-nickelodeon-hd',
-    number: 603,
-    name: 'Nickelodeon HD',
-    logo: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Kids',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'SpongeBob SquarePants Classics',
-    nextProgram: 'PAW Patrol Adventure Bay Heroes',
-    airTime: '15:30 - 17:00',
-    language: 'English',
-  },
-
-  // --- DOCUMENTARY & SCIENCE ---
-  {
-    id: 'us-discovery-channel-4k',
-    number: 701,
-    name: 'Discovery Channel 4K UHD',
-    logo: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Documentary',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Deadliest Catch: Alaskan Storms 4K',
-    nextProgram: 'MythBusters All-Time Greatest Experiments',
-    airTime: '20:00 - 21:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-national-geographic-4k',
-    number: 702,
-    name: 'National Geographic 4K Wild',
-    logo: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Documentary',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Serengeti: The Great Migration 4K HDR',
-    nextProgram: 'Cosmos: Possible Worlds with Neil deGrasse Tyson',
-    airTime: '19:00 - 20:30',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'us-history-channel-hd',
-    number: 703,
-    name: 'The History Channel HD',
-    logo: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=200&auto=format&fit=crop&q=80',
-    country: 'United States',
-    countryCode: 'US',
-    countryFlag: '🇺🇸',
-    category: 'Documentary',
-    quality: 'FHD',
-    fps: 60,
-    currentProgram: 'The Curse of Oak Island New Clues',
-    nextProgram: 'Ancient Aliens Special Investigation',
-    airTime: '21:00 - 22:00',
-    language: 'English',
-  },
-
-  // --- CANADA & INTERNATIONAL ---
-  {
-    id: 'ca-tsn-1-4k',
-    number: 801,
-    name: 'TSN 1 Canada 4K',
-    logo: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=200&auto=format&fit=crop&q=80',
-    country: 'Canada',
-    countryCode: 'CA',
-    countryFlag: '🇨🇦',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'NHL Hockey Live: Toronto Maple Leafs vs Montreal Canadiens',
-    nextProgram: 'SportsCentre Nightly Highlights',
-    airTime: '19:00 - 22:00',
-    language: 'English',
-    isPopular: true,
-  },
-  {
-    id: 'ca-sportsnet-ontario',
-    number: 802,
-    name: 'Sportsnet Ontario 4K',
-    logo: 'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?w=200&auto=format&fit=crop&q=80',
-    country: 'Canada',
-    countryCode: 'CA',
-    countryFlag: '🇨🇦',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Blue Jays Live Baseball Action',
-    nextProgram: 'Hockey Central at Noon',
-    airTime: '19:07 - 22:15',
-    language: 'English',
-  },
-  {
-    id: 'fr-canal-plus-4k',
-    number: 901,
-    name: 'Canal+ 4K UHD France',
-    logo: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200&auto=format&fit=crop&q=80',
-    country: 'France',
-    countryCode: 'FR',
-    countryFlag: '🇫🇷',
-    category: 'Movies',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'Grand Film du Soir: Cinéma 4K Exclusif',
-    nextProgram: 'Late Football Club avec Habib Beye',
-    airTime: '21:10 - 23:20',
-    language: 'French',
-    isPopular: true,
-  },
-  {
-    id: 'es-movistar-laliga-4k',
-    number: 902,
-    name: 'Movistar LaLiga 4K España',
-    logo: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=200&auto=format&fit=crop&q=80',
-    country: 'Spain',
-    countryCode: 'ES',
-    countryFlag: '🇪🇸',
-    category: 'Sports',
-    quality: '4K',
-    fps: 60,
-    currentProgram: 'El Clásico en Directo: Real Madrid vs FC Barcelona',
-    nextProgram: 'El Post de LaLiga con Juanma Castaño',
-    airTime: '21:00 - 23:00',
-    language: 'Spanish',
-    isPopular: true,
-  },
+export const COUNTRY_DIRECTORY: CountrySummary[] = [
+  { code: 'US', name: 'United States', flag: '🇺🇸', channelCount: 9800, countLabel: '9,800 channels', highlights: 'ABC, CBS, NBC, FOX, ESPN, NFL RedZone, HBO' },
+  { code: 'UK', name: 'United Kingdom', flag: '🇬🇧', channelCount: 4100, countLabel: '4,100 channels', highlights: 'Sky Sports, TNT Sports, BBC, ITV, Sky Cinema' },
+  { code: 'CA', name: 'Canada', flag: '🇨🇦', channelCount: 3800, countLabel: '3,800 channels', highlights: 'TSN 1–5, Sportsnet, CBC, CTV, TVA Sports' },
+  { code: 'IN', name: 'India', flag: '🇮🇳', channelCount: 3600, countLabel: '3,600 channels', highlights: 'Star Sports, Sony TEN, Zee TV, Colors, Aaj Tak' },
+  { code: 'DE', name: 'Germany', flag: '🇩🇪', channelCount: 3000, countLabel: '3,000 channels', highlights: 'Sky Sport Bundesliga, DAZN DE, ARD, ZDF, RTL' },
+  { code: 'FR', name: 'France', flag: '🇫🇷', channelCount: 2600, countLabel: '2,600 channels', highlights: 'Canal+, beIN Sports FR, RMC Sport, TF1, M6' },
+  { code: 'MX', name: 'Mexico', flag: '🇲🇽', channelCount: 2500, countLabel: '2,500 channels', highlights: 'TUDN, Azteca 7, Las Estrellas, Fox Sports MX' },
+  { code: 'BR', name: 'Brazil', flag: '🇧🇷', channelCount: 2400, countLabel: '2,400 channels', highlights: 'Globo, SporTV, Premiere FC, ESPN Brasil' },
+  { code: 'ES', name: 'Spain', flag: '🇪🇸', channelCount: 2200, countLabel: '2,200 channels', highlights: 'Movistar LaLiga, DAZN ES, Antena 3, La 1' },
+  { code: 'IT', name: 'Italy', flag: '🇮🇹', channelCount: 2000, countLabel: '2,000 channels', highlights: 'Sky Sport Italia, DAZN Serie A, Rai 1, Canale 5' },
+  { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', channelCount: 1900, countLabel: '1,900 channels', highlights: 'SSC Sports, MBC 1, MBC Action, Rotana, Al Arabiya' },
+  { code: 'TR', name: 'Turkey', flag: '🇹🇷', channelCount: 1900, countLabel: '1,900 channels', highlights: 'beIN Sports TR, TRT Spor, TRT 1, ATV, Show TV' },
+  { code: 'AE', name: 'UAE', flag: '🇦🇪', channelCount: 1500, countLabel: '1,500 channels', highlights: 'Abu Dhabi Sports, Dubai Sports, OSN, Dubai One' },
+  { code: 'AR', name: 'Argentina', flag: '🇦🇷', channelCount: 1500, countLabel: '1,500 channels', highlights: 'TyC Sports, TNT Sports AR, Telefe, El Trece' },
+  { code: 'EG', name: 'Egypt', flag: '🇪🇬', channelCount: 1450, countLabel: '1,450 channels', highlights: 'ON Time Sports, Al Ahly TV, DMC, CBC Egypt' },
+  { code: 'NL', name: 'Netherlands', flag: '🇳🇱', channelCount: 1400, countLabel: '1,400 channels', highlights: 'ESPN NL, Ziggo Sport, NPO 1, RTL 4, Viaplay NL' },
+  { code: 'PK', name: 'Pakistan', flag: '🇵🇰', channelCount: 1400, countLabel: '1,400 channels', highlights: 'PTV Sports, A Sports, Geo Super, ARY Digital' },
+  { code: 'PT', name: 'Portugal', flag: '🇵🇹', channelCount: 1200, countLabel: '1,200 channels', highlights: 'Sport TV 1–5, BTV, Eleven DAZN PT, RTP 1, SIC' },
+  { code: 'SE', name: 'Sweden', flag: '🇸🇪', channelCount: 1000, countLabel: '1,000 channels', highlights: 'Viaplay Sport, TV4 Fotboll, SVT1, SVT2, Kanal 5' },
+  { code: 'MA', name: 'Morocco', flag: '🇲🇦', channelCount: 1000, countLabel: '1,000 channels', highlights: 'Arryadia HD, 2M Maroc, Al Aoula, Medi1 TV' },
 ];
+
+type ChannelTuple = [
+  CountryCode,
+  string, // name
+  ChannelCategory,
+  '4K' | 'FHD' | 'HD',
+  number, // fps
+  string, // currentProgram
+  string, // nextProgram
+  string, // language
+  boolean? // isPopular
+];
+
+const COUNTRY_META = Object.fromEntries(COUNTRY_DIRECTORY.map((c) => [c.code, c])) as Record<
+  CountryCode,
+  CountrySummary
+>;
+
+const RAW_CHANNELS: ChannelTuple[] = [
+  // United States (14 flagship)
+  ['US', 'ESPN 4K UHD', 'Sports', '4K', 60, 'SportsCenter Live', 'Monday Night Countdown', 'English', true],
+  ['US', 'ESPN 2 HD', 'Sports', 'FHD', 60, 'College Football Live', 'NBA Today', 'English'],
+  ['US', 'Fox Sports 1 (FS1) 4K', 'Sports', '4K', 60, 'MLB & NASCAR Live', 'The Herd', 'English', true],
+  ['US', 'NFL RedZone 4K', 'Sports', '4K', 60, '7 Hours Commercial-Free Football', 'GameDay Final', 'English', true],
+  ['US', 'NBA TV & League Pass Hub', 'Sports', '4K', 60, 'NBA Live Center', 'NBA Gametime', 'English', true],
+  ['US', 'UFC Fight Pass PPV 4K', 'PPV', '4K', 60, 'UFC Main Card 4K HDR', 'Post-Fight Press', 'English', true],
+  ['US', 'ABC Local Affiliates (East & West)', 'Local TV', 'FHD', 60, 'ABC World News & Sports', 'Prime Drama Lineup', 'English', true],
+  ['US', 'CBS Local Affiliates (East & West)', 'Local TV', 'FHD', 60, 'NFL on CBS / Local News', '60 Minutes', 'English', true],
+  ['US', 'NBC Local Affiliates (East & West)', 'Local TV', 'FHD', 60, 'Sunday Night Football', 'Tonight Show', 'English', true],
+  ['US', 'FOX Local Affiliates (East & West)', 'Local TV', 'FHD', 60, 'FOX NFL Sunday', 'MasterChef', 'English', true],
+  ['US', 'HBO East & Cinema 4K', 'Movies', '4K', 60, '2026 Feature Premiere', 'Original Drama Series', 'English', true],
+  ['US', 'Showtime East FHD', 'Movies', 'FHD', 60, 'Friday Night Boxing & Cinema', 'Series Encore', 'English'],
+  ['US', 'CNN International & US', 'News', 'FHD', 60, 'Breaking News Desk', 'Anderson Cooper 360', 'English'],
+  ['US', 'Fox News Channel FHD', 'News', 'FHD', 60, 'Live Politics Coverage', 'Hannity', 'English'],
+  ['US', 'Discovery Channel 4K', 'Documentary', '4K', 60, 'Deadliest Catch', 'Expedition Unknown', 'English'],
+  ['US', 'Disney Channel & Cartoon Network', 'Kids', 'FHD', 60, 'Animated Family Marathon', 'Evening Feature', 'English'],
+
+  // United Kingdom (10 flagship)
+  ['UK', 'Sky Sports Main Event 4K', 'Sports', '4K', 60, 'Premier League Super Sunday', 'Match Highlights', 'English', true],
+  ['UK', 'Sky Sports Premier League 4K', 'Sports', '4K', 60, 'Live EPL Coverage', 'Premier League Review', 'English', true],
+  ['UK', 'Sky Sports F1 UHD', 'Sports', '4K', 60, 'Grand Prix Live 4K', 'Ted’s Notebook', 'English', true],
+  ['UK', 'TNT Sports 1 & Ultimate 4K', 'Sports', '4K', 60, 'UEFA Champions League Live', 'UCL Goals Show', 'English', true],
+  ['UK', 'BBC One & BBC Two HD', 'Local TV', 'FHD', 60, 'BBC News at Six', 'Match of the Day', 'English', true],
+  ['UK', 'ITV1 & ITV4 HD', 'Local TV', 'FHD', 60, 'Live Cup Football & Drama', 'ITV News', 'English'],
+  ['UK', 'Sky Cinema Premiere 4K', 'Movies', '4K', 60, 'Weekend Blockbuster Premiere', 'Top 10 Countdown', 'English'],
+  ['UK', 'Sky Atlantic HD', 'Entertainment', 'FHD', 60, 'Prestige Drama Marathon', 'Late Showcase', 'English'],
+
+  // Canada (6 flagship)
+  ['CA', 'TSN 1–5 4K Sports', 'Sports', '4K', 60, 'NHL & CFL Live Coverage', 'SportsCentre', 'English', true],
+  ['CA', 'Sportsnet 4K & One', 'Sports', '4K', 60, 'Hockey Night in Canada', 'Blue Jays Live', 'English', true],
+  ['CA', 'CBC & CTV National HD', 'Local TV', 'FHD', 60, 'CBC News Network', 'Evening Primetime', 'English'],
+  ['CA', 'TVA Sports & RDS HD', 'Sports', 'FHD', 60, 'Montreal Canadiens Hockey', 'Le 5 à 7', 'French'],
+
+  // Germany (6 flagship)
+  ['DE', 'Sky Sport Bundesliga 4K', 'Sports', '4K', 60, 'Bundesliga Konferenz Live', 'Alle Spiele, Alle Tore', 'German', true],
+  ['DE', 'DAZN 1 & 2 DE 4K', 'Sports', '4K', 60, 'UEFA Champions League DE', 'Bundesliga Live', 'German', true],
+  ['DE', 'ARD Das Erste & ZDF HD', 'Local TV', 'FHD', 60, 'Tagesschau & DFB Pokal', 'ZDF Sportstudio', 'German'],
+  ['DE', 'RTL & ProSieben HD', 'Entertainment', 'FHD', 60, 'RTL Aktuell & Formula 1', 'Blockbuster Night', 'German'],
+
+  // France (6 flagship)
+  ['FR', 'Canal+ Sport & Foot 4K', 'Sports', '4K', 60, 'Champions League & Ligue 1', 'Canal Football Club', 'French', true],
+  ['FR', 'beIN Sports 1–3 FR 4K', 'Sports', '4K', 60, 'LaLiga & NBA en Direct', 'Salon VIP', 'French', true],
+  ['FR', 'RMC Sport 1 UHD', 'Sports', '4K', 60, 'UFC & European Football', 'After Foot', 'French'],
+  ['FR', 'TF1, France 2 & M6 HD', 'Local TV', 'FHD', 60, 'JT de 20H & Live Match', 'Cinéma du Dimanche', 'French', true],
+
+  // Spain (5 flagship)
+  ['ES', 'Movistar LaLiga 4K', 'Sports', '4K', 60, 'LaLiga EA Sports en Directo', 'El Día Después', 'Spanish', true],
+  ['ES', 'DAZN LaLiga & F1 4K', 'Sports', '4K', 60, 'Fórmula 1 & MotoGP en Vivo', 'Post Carrera', 'Spanish', true],
+  ['ES', 'Antena 3 & La 1 TVE HD', 'Local TV', 'FHD', 60, 'Telediario & Deportes', 'El Hormiguero', 'Spanish'],
+  ['ES', 'Movistar Cine & Estrenos', 'Movies', 'FHD', 60, 'Cine Internacional 2026', 'Series Originales', 'Spanish'],
+
+  // Italy (5 flagship)
+  ['IT', 'Sky Sport Uno & Calcio 4K', 'Sports', '4K', 60, 'Serie A & Champions League', 'Sky Calcio Club', 'Italian', true],
+  ['IT', 'DAZN Zona Serie A 4K', 'Sports', '4K', 60, 'Serie A Enilive Matchday', 'Tutti Bravi dal Divano', 'Italian', true],
+  ['IT', 'Rai 1 & Canale 5 HD', 'Local TV', 'FHD', 60, 'TG1 & Coppa Italia', 'Prima Serata', 'Italian'],
+  ['IT', 'Sky Cinema Uno 4K', 'Movies', '4K', 60, 'Prima Visione Cinema', 'Speciale Cinema', 'Italian'],
+
+  // Netherlands (4 flagship)
+  ['NL', 'ESPN 1–4 NL 4K', 'Sports', '4K', 60, 'Eredivisie Live Voetbal', 'Dit Was Het Weekend', 'Dutch', true],
+  ['NL', 'Ziggo Sport 4K & Racing', 'Sports', '4K', 60, 'Champions League & Premier League', 'Rondo', 'Dutch'],
+  ['NL', 'NPO 1–3 & RTL 4 HD', 'Local TV', 'FHD', 60, 'NOS Journaal', 'Avondshow', 'Dutch'],
+
+  // Portugal (4 flagship)
+  ['PT', 'Sport TV 1–5 4K', 'Sports', '4K', 60, 'Liga Portugal Betclic Live', 'Futebol Total', 'Portuguese', true],
+  ['PT', 'DAZN Eleven Sports PT 1–4', 'Sports', 'FHD', 60, 'Champions & Premier League PT', 'Resumo Europeu', 'Portuguese'],
+  ['PT', 'RTP 1, SIC & TVI HD', 'Local TV', 'FHD', 60, 'Telejornal', 'Entretenimento Noite', 'Portuguese'],
+
+  // Sweden (4 flagship)
+  ['SE', 'Viaplay Sport & Premier League 4K', 'Sports', '4K', 60, 'Premier League & NHL Live', 'Viaplay Studio', 'Swedish', true],
+  ['SE', 'TV4 Fotboll & Hockey HD', 'Sports', 'FHD', 60, 'Allsvenskan & SHL Live', 'Sportnytt', 'Swedish'],
+  ['SE', 'SVT1 & SVT2 HD', 'Local TV', 'FHD', 60, 'Rapport & Aktuellt', 'Dokumentär', 'Swedish'],
+
+  // Saudi Arabia (5 flagship)
+  ['SA', 'SSC Sports 1–5 & Extra 4K', 'Sports', '4K', 60, 'Roshn Saudi League Live', 'Action Ma’a Waleed', 'Arabic', true],
+  ['SA', 'MBC 1 & MBC Drama HD', 'Local TV', 'FHD', 60, 'Primetime Arabic Drama', 'MBC News', 'Arabic', true],
+  ['SA', 'MBC 2 & MBC Max 4K', 'Movies', '4K', 60, 'Hollywood Movies Arabic Sub', 'Action Night', 'Arabic / English'],
+  ['SA', 'Al Arabiya & Al Ekhbariya HD', 'News', 'FHD', 60, 'Regional & World News', 'Economic Bulletin', 'Arabic'],
+
+  // UAE (4 flagship)
+  ['AE', 'Abu Dhabi Sports 1–4 & Premium 4K', 'Sports', '4K', 60, 'ADNOC Pro League & UFC Arabia', 'Match Studio', 'Arabic', true],
+  ['AE', 'Dubai Sports 1–3 HD', 'Sports', 'FHD', 60, 'UAE Football & Tennis Open', 'Sports Magazine', 'Arabic'],
+  ['AE', 'OSN Movies First 4K', 'Movies', '4K', 60, '2026 Cinema Premiere', 'Series Showcase', 'Arabic / English'],
+
+  // Egypt (4 flagship)
+  ['EG', 'ON Time Sports 1–3 HD', 'Sports', 'FHD', 60, 'Egyptian Premier League Live', 'Match Analysis', 'Arabic', true],
+  ['EG', 'DMC, CBC & ON E HD', 'Local TV', 'FHD', 60, 'Cairo Evening Drama', 'Sahibet Al Saada', 'Arabic'],
+  ['EG', 'Al Ahly TV & Zamalek TV HD', 'Sports', 'FHD', 60, 'Club News & CAF Coverage', 'Fan Show', 'Arabic'],
+
+  // Morocco (4 flagship)
+  ['MA', 'Arryadia HD (Botola Pro Live)', 'Sports', 'FHD', 60, 'Botola Pro & Atlas Lions Live', 'Match Analysis', 'Arabic / French', true],
+  ['MA', '2M Maroc & Al Aoula HD', 'Local TV', 'FHD', 60, 'JT 2M & Moroccan Drama', 'Rashid Show', 'Arabic / French'],
+  ['MA', 'Medi1 TV & Tamazight HD', 'News', 'FHD', 60, 'Maghreb & International News', 'Cultural Hour', 'Arabic / French'],
+
+  // Turkey (4 flagship)
+  ['TR', 'beIN Sports 1–4 Türkiye 4K', 'Sports', '4K', 60, 'Süper Lig Live Matchday', 'Trio Analiz', 'Turkish', true],
+  ['TR', 'TRT Spor & A Spor HD', 'Sports', 'FHD', 60, 'Turkish Cup & Basketball', 'Spor Gündemi', 'Turkish'],
+  ['TR', 'TRT 1, ATV & Show TV HD', 'Local TV', 'FHD', 60, 'Prime Turkish Drama', 'Ana Haber', 'Turkish'],
+
+  // India (5 flagship)
+  ['IN', 'Star Sports 1 & Select 4K', 'Sports', '4K', 60, 'IPL Cricket & Test Matches Live', 'Cricket Live Studio', 'English / Hindi', true],
+  ['IN', 'Sony Sports TEN 1–5 4K', 'Sports', '4K', 60, 'UEFA Champions League & WWE', 'Extraaa Innings', 'English / Hindi', true],
+  ['IN', 'Zee TV & Sony SAB HD', 'Entertainment', 'FHD', 60, 'Family Drama & Comedy', 'Weekend Reality', 'Hindi'],
+  ['IN', 'Colors HD & Aaj Tak News', 'Local TV', 'FHD', 60, 'Primetime Reality & Live News', 'Evening Debate', 'Hindi'],
+
+  // Pakistan (4 flagship)
+  ['PK', 'PTV Sports & A Sports 4K', 'Sports', '4K', 60, 'PSL & International Cricket Live', 'The Pavilion', 'Urdu / English', true],
+  ['PK', 'Geo Super HD', 'Sports', 'FHD', 60, 'Live Cricket & Highlights', 'Sports Roundup', 'Urdu'],
+  ['PK', 'ARY Digital & Hum TV HD', 'Local TV', 'FHD', 60, 'Top Pakistani Drama', 'Morning Show', 'Urdu'],
+
+  // Mexico (4 flagship)
+  ['MX', 'TUDN & Afizzionados MX 4K', 'Sports', '4K', 60, 'Liga MX & Selección Mexicana Live', 'Línea de 4', 'Spanish', true],
+  ['MX', 'Fox Sports MX 1–3 HD', 'Sports', 'FHD', 60, 'Concacaf Champions & UFC', 'La Última Palabra', 'Spanish'],
+  ['MX', 'Las Estrellas & Azteca 7 HD', 'Local TV', 'FHD', 60, 'Noticieros & Liga MX', 'Cine Azteca', 'Spanish'],
+
+  // Brazil (4 flagship)
+  ['BR', 'Globo & Globo News HD', 'Local TV', 'FHD', 60, 'Brasileirão Ao Vivo & Jornal Nacional', 'Fantástico', 'Portuguese', true],
+  ['BR', 'SporTV 1–3 & Premiere FC 4K', 'Sports', '4K', 60, 'Campeonato Brasileiro Série A', 'Troca de Passes', 'Portuguese', true],
+  ['BR', 'ESPN Brasil 4K', 'Sports', '4K', 60, 'Libertadores, Premier League & NFL', 'SportsCenter BR', 'Portuguese'],
+
+  // Argentina (4 flagship)
+  ['AR', 'TyC Sports & TNT Sports AR 4K', 'Sports', '4K', 60, 'Liga Profesional & Copa Argentina', 'Presión Alta', 'Spanish', true],
+  ['AR', 'ESPN Premium Argentina HD', 'Sports', 'FHD', 60, 'Copa Libertadores & Superclásico', 'F90', 'Spanish'],
+  ['AR', 'Telefe & El Trece HD', 'Local TV', 'FHD', 60, 'Telefe Noticias & Prime', 'Cine Argentino', 'Spanish'],
+];
+
+export const CHANNEL_DIRECTORY: DirectoryChannel[] = RAW_CHANNELS.map((row, index) => {
+  const [countryCode, name, category, quality, fps, currentProgram, nextProgram, language, isPopular] = row;
+  const meta = COUNTRY_META[countryCode];
+  return {
+    id: `${countryCode.toLowerCase()}-${index + 1}`,
+    number: 101 + index,
+    name,
+    country: meta.name,
+    countryCode,
+    countryFlag: meta.flag,
+    category,
+    quality,
+    fps,
+    currentProgram,
+    nextProgram,
+    airTime: '24/7 Live Feed',
+    language,
+    isPopular,
+  };
+});

@@ -4,11 +4,11 @@ import { constructMetadata } from '@/lib/seo';
 import ChannelsClient from './ChannelsClient';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Complete 25,000+ Live TV Channels & EPG Directory',
+  title: 'International IPTV Channels List — 20 Countries & 47,000+ Live Channels',
   description:
-    'Search over 25,000+ live 4K channels across USA, UK, Canada, and global networks. Stream ESPN, Sky Sports, HBO, NFL RedZone, and local broadcast TV with zero buffering.',
+    'Browse 47,000+ live 4K international & local TV channels across 20 countries: USA (9,800), UK (4,100), Canada (3,800), India (3,600), Germany (3,000), France, Spain, Italy, Arab nations & LATAM.',
   canonical: '/channels',
-  ogImage: '/logo-transparent.png',
+  ogImage: '/og-image.png',
 });
 
 export default function ChannelsPage() {
@@ -18,26 +18,26 @@ export default function ChannelsPage() {
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What channels are included with a iptvltd IPTV subscription?',
+        name: 'Which countries are included in the iptvltd international channels list?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'iptvltd includes over 25,000+ live TV channels, including all major US broadcast networks (ABC, CBS, NBC, FOX, CW), complete live sports passes (NFL Sunday Ticket, NBA League Pass, MLB, NHL, Formula 1), UK channels (Sky Sports, TNT Sports, BBC, ITV), and premium movie networks (HBO, Showtime, Cinemax, Starz).',
+          text: 'iptvltd covers 20 flagship countries and regions: United States (9,800 channels), United Kingdom (4,100), Canada (3,800), India (3,600), Germany (3,000), France (2,600), Mexico (2,500), Brazil (2,400), Spain (2,200), Italy (2,000), Saudi Arabia (1,900), Turkey (1,900), UAE (1,500), Argentina (1,500), Egypt (1,450), Netherlands (1,400), Pakistan (1,400), Portugal (1,200), Sweden (1,000), and Morocco (1,000).',
         },
       },
       {
         '@type': 'Question',
-        name: 'Do you offer live sports in 4K 60FPS?',
+        name: 'Are local US, UK, and home-country broadcast stations included?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes! Major sporting events, Premier League, UEFA Champions League, NFL, and UFC Pay-Per-View feeds are broadcast in native 4K UHD and FHD at 60 frames per second to eliminate motion blur and ghosting.',
+          text: 'Yes. You get local broadcast networks (ABC, CBS, NBC, FOX, BBC, ITV, TF1, RAI, 2M Maroc, MBC, Globo, Telefe) alongside live 60FPS sports (NFL, NBA, Premier League, Champions League, UFC PPV) in 4K & FHD.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Can I test the channels with a free trial before purchasing?',
+        name: 'Can I test my home country channels with a free trial first?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Absolutely. We offer a full 24-hour free test line with zero commitment and no credit card required. You can test all 25,000+ channels on your Firestick, Smart TV, or phone by requesting instant activation on WhatsApp.',
+          text: 'Yes. Request a 24-hour free test line with zero commitment and no credit card required to test your local channels on Firestick, Smart TV, Apple TV, or mobile.',
         },
       },
     ],

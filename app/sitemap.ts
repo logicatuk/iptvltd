@@ -3,6 +3,7 @@ import { SITE_CONFIG } from '@/lib/config';
 import { CURATED_MOVIES, CURATED_SERIES } from '@/lib/catalog-data';
 import { INSTALLATION_GUIDES } from '@/lib/guides';
 import { BLOG_POSTS } from '@/lib/blog';
+import { toMediaSlug } from '@/lib/tmdb';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
@@ -144,17 +145,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Indexable movie pages
+  // Indexable movie pages ({id}-{slug} matching detail canonicals)
   const movieRoutes: MetadataRoute.Sitemap = CURATED_MOVIES.map((movie) => ({
-    url: `${baseUrl}/movies/${movie.slug}`,
+    url: `${baseUrl}/movies/${toMediaSlug(movie.id, movie.slug)}`,
     lastModified: currentDate,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
 
-  // Indexable series pages
+  // Indexable series pages ({id}-{slug} matching detail canonicals)
   const seriesRoutes: MetadataRoute.Sitemap = CURATED_SERIES.map((series) => ({
-    url: `${baseUrl}/series/${series.slug}`,
+    url: `${baseUrl}/series/${toMediaSlug(series.id, series.slug)}`,
     lastModified: currentDate,
     changeFrequency: 'weekly',
     priority: 0.8,

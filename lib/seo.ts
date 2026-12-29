@@ -31,6 +31,10 @@ export function constructMetadata({
     description: fullDescription,
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        'en-US': canonicalUrl,
+        'x-default': canonicalUrl,
+      },
     },
     robots: noIndex
       ? { index: false, follow: false }

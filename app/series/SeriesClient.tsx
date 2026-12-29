@@ -268,7 +268,7 @@ export default function SeriesClient({ initialSeries = CURATED_SERIES }: { initi
             </p>
             <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
               <Link
-                href="/series/breaking-bad"
+                href="/series/1396-breaking-bad"
                 className="px-5 py-2.5 rounded-xl bg-[#551e90] hover:bg-[#6a3ba2] text-white text-xs sm:text-sm font-bold text-center shadow-lg shadow-[#551e90]/40 transition-all hover:scale-[1.02]"
               >
                 {t.catalog.seriesTitle}

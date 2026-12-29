@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -40,7 +40,9 @@ export async function generateMetadata({ params }: SeriesPageProps): Promise<Met
 
   return constructMetadata({
     title: `${series.title} — Cast, Episodes, Trailer & Series Details`,
-    description: series.overview.slice(0, 155),
+    description: series.overview?.trim()
+      ? series.overview.slice(0, 155)
+      : `Stream ${series.title} (${series.seasonsCount} seasons) in 4K Ultra HD on iptvltd.`,
     canonical: `/series/${series.slug}`,
     ogImage: series.backdropPath || series.posterPath,
   });
@@ -52,6 +54,10 @@ export default async function SeriesDetailPage({ params }: SeriesPageProps) {
 
   if (!series) {
     notFound();
+  }
+
+  if (slug !== series.slug && !/^\d+-/.test(slug)) {
+    permanentRedirect(`/series/${series.slug}`);
   }
 
   const seriesSchema = getSeriesSchema(series);

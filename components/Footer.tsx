@@ -107,13 +107,13 @@ export default function Footer() {
                 </a>
               </div>
               <div className="pt-1">
-                <a
-                  href={`mailto:${SITE_CONFIG.contactEmail}`}
-                  className="flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition-colors"
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#551e90] font-medium transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#6a3ba2]" />
-                  <span>{SITE_CONFIG.contactEmail}</span>
-                </a>
+                  <span>Contact Support Desk</span>
+                </Link>
               </div>
             </div>
           </div>

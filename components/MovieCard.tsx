@@ -8,6 +8,7 @@ import { Movie } from '@/lib/types';
 
 export default function MovieCard({ movie }: { movie: Movie }) {
   const [isSaved, setIsSaved] = useState(false);
+  const href = `/movies/${/^\d+-/.test(movie.slug) ? movie.slug : `${movie.id}-${movie.slug}`}`;
   const fallbackPoster = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=80';
   const [imgSrc, setImgSrc] = useState(movie.posterPath || fallbackPoster);
 
@@ -19,7 +20,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
 
   return (
     <div className="group relative flex flex-col min-w-0 w-full rounded-xl overflow-hidden bg-slate-50 border border-slate-200 hover:border-slate-200 transition-all duration-300 hover:shadow-xl hover:shadow-slate-900/10 hover:-translate-y-1">
-      <Link href={`/movies/${movie.slug}`} className="block relative aspect-[2/3] w-full overflow-hidden bg-white">
+      <Link href={href} className="block relative aspect-[2/3] w-full overflow-hidden bg-white">
         <Image
           src={imgSrc}
           alt={`${movie.title} - Watch 4K Movie on iptvltd IPTV`}
@@ -70,7 +71,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
       <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between min-w-0">
         <div className="min-w-0">
           <h3 className="text-sm font-bold text-slate-900 truncate group-hover:text-[#551e90] transition-colors">
-            <Link href={`/movies/${movie.slug}`}>{movie.title}</Link>
+            <Link href={href}>{movie.title}</Link>
           </h3>
           <p className="text-xs text-slate-600 mt-0.5 truncate">
             {movie.genres.slice(0, 2).join(' • ')}

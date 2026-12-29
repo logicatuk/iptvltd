@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -43,7 +43,9 @@ export async function generateMetadata({ params }: MoviePageProps): Promise<Meta
 
   return constructMetadata({
     title: `${movie.title} (${movie.year}) — Cast, Trailer, Details & Stream`,
-    description: movie.overview.slice(0, 155),
+    description: movie.overview?.trim()
+      ? movie.overview.slice(0, 155)
+      : `Stream ${movie.title} (${movie.year}) in 4K Ultra HD with multi-language subtitles on iptvltd.`,
     canonical: `/movies/${movie.slug}`,
     ogImage: movie.backdropPath || movie.posterPath,
   });
@@ -55,6 +57,10 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
 
   if (!movie) {
     notFound();
+  }
+
+  if (slug !== movie.slug && !/^\d+-/.test(slug)) {
+    permanentRedirect(`/movies/${movie.slug}`);
   }
 
   const movieSchema = getMovieSchema(movie);

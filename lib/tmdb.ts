@@ -55,6 +55,25 @@ export function slugify(text: string): string {
     .replace(/\s+/g, '-');
 }
 
+export function toMediaSlug(id: number | string, rawSlugOrTitle: string): string {
+  const clean = slugify(String(rawSlugOrTitle || '').replace(/^\d+-/, ''));
+  return `${id}-${clean || 'stream'}`;
+}
+
+function normalizeMovie(movie: Movie): Movie {
+  return {
+    ...movie,
+    slug: toMediaSlug(movie.id, movie.slug || movie.title),
+  };
+}
+
+function normalizeSeries(series: Series): Series {
+  return {
+    ...series,
+    slug: toMediaSlug(series.id, series.slug || series.title),
+  };
+}
+
 const TMDB_GENRE_MAP: Record<number, string> = {
   28: 'Action',
   12: 'Adventure',
@@ -95,7 +114,7 @@ function mapTmdbMovieItem(item: Record<string, unknown>, fallbackGenres: string[
   return {
     id: item.id as number,
     title,
-    slug: curatedMatch ? curatedMatch.slug : `${item.id}-${slugify(title)}`,
+    slug: toMediaSlug(item.id as number, curatedMatch ? curatedMatch.slug : title),
     overview: (item.overview as string) || '',
     posterPath: item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : '',
     backdropPath: item.backdrop_path ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}` : '',
@@ -117,7 +136,7 @@ function mapTmdbSeriesItem(item: Record<string, unknown>, fallbackGenres: string
   return {
     id: item.id as number,
     title,
-    slug: curatedMatch ? curatedMatch.slug : `${item.id}-${slugify(title)}`,
+    slug: toMediaSlug(item.id as number, curatedMatch ? curatedMatch.slug : title),
     overview: (item.overview as string) || '',
     posterPath: item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : '',
     backdropPath: item.backdrop_path ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}` : '',
@@ -137,7 +156,7 @@ export async function getTrendingMovies(): Promise<Movie[]> {
   if (data && data.results && data.results.length > 0) {
     return data.results.map((item) => mapTmdbMovieItem(item, ['Popular', 'Trending']));
   }
-  return CURATED_MOVIES;
+  return CURATED_MOVIES.map(normalizeMovie);
 }
 
 export async function getPopularMovies(): Promise<Movie[]> {
@@ -145,7 +164,7 @@ export async function getPopularMovies(): Promise<Movie[]> {
   if (data && data.results && data.results.length > 0) {
     return data.results.slice(0, 16).map((item) => mapTmdbMovieItem(item, ['Action', 'Thriller']));
   }
-  return CURATED_MOVIES;
+  return CURATED_MOVIES.map(normalizeMovie);
 }
 
 export async function getTopRatedMovies(): Promise<Movie[]> {
@@ -153,7 +172,7 @@ export async function getTopRatedMovies(): Promise<Movie[]> {
   if (data && data.results && data.results.length > 0) {
     return data.results.slice(0, 16).map((item) => mapTmdbMovieItem(item, ['Top Rated', 'Cinema']));
   }
-  return [...CURATED_MOVIES].sort((a, b) => b.rating - a.rating);
+  return CURATED_MOVIES.map(normalizeMovie).sort((a, b) => b.rating - a.rating);
 }
 
 export async function getTrendingSeries(): Promise<Series[]> {
@@ -161,7 +180,7 @@ export async function getTrendingSeries(): Promise<Series[]> {
   if (data && data.results && data.results.length > 0) {
     return data.results.map((item) => mapTmdbSeriesItem(item, ['Drama', 'Trending']));
   }
-  return CURATED_SERIES;
+  return CURATED_SERIES.map(normalizeSeries);
 }
 
 export async function getPopularSeries(): Promise<Series[]> {
@@ -169,14 +188,14 @@ export async function getPopularSeries(): Promise<Series[]> {
   if (data && data.results && data.results.length > 0) {
     return data.results.slice(0, 16).map((item) => mapTmdbSeriesItem(item, ['Popular', 'Series']));
   }
-  return CURATED_SERIES;
+  return CURATED_SERIES.map(normalizeSeries);
 }
 
 export async function getCatalogMovies(): Promise<Movie[]> {
-  if (!TMDB_API_KEY) return CURATED_MOVIES;
+  if (!TMDB_API_KEY) return CURATED_MOVIES.map(normalizeMovie);
   const [trending, popular] = await Promise.all([getTrendingMovies(), getPopularMovies()]);
   const merged = new Map<string, Movie>();
-  for (const m of [...trending, ...popular, ...CURATED_MOVIES]) {
+  for (const m of [...trending, ...popular, ...CURATED_MOVIES.map(normalizeMovie)]) {
     const key = String(m.id || m.slug);
     if (!merged.has(key)) merged.set(key, m);
   }
@@ -184,10 +203,10 @@ export async function getCatalogMovies(): Promise<Movie[]> {
 }
 
 export async function getCatalogSeries(): Promise<Series[]> {
-  if (!TMDB_API_KEY) return CURATED_SERIES;
+  if (!TMDB_API_KEY) return CURATED_SERIES.map(normalizeSeries);
   const [trending, popular] = await Promise.all([getTrendingSeries(), getPopularSeries()]);
   const merged = new Map<string, Series>();
-  for (const s of [...trending, ...popular, ...CURATED_SERIES]) {
+  for (const s of [...trending, ...popular, ...CURATED_SERIES.map(normalizeSeries)]) {
     const key = String(s.id || s.slug);
     if (!merged.has(key)) merged.set(key, s);
   }
@@ -195,19 +214,23 @@ export async function getCatalogSeries(): Promise<Series[]> {
 }
 
 export async function getMovieDetails(slugOrId: string | number): Promise<Movie | null> {
-  // First check curated movies
+  // First check curated movies (by {id}-{slug}, bare slug, or leading numeric ID)
   const normalizedSlug = String(slugOrId).toLowerCase();
+  const leadingIdMatch = String(slugOrId).match(/^(\d+)(?:-|$)/);
+  const tmdbMovieId = leadingIdMatch?.[1];
+
   const matched = CURATED_MOVIES.find(
-    (m) => m.slug === normalizedSlug || String(m.id) === String(slugOrId)
+    (m) =>
+      m.slug === normalizedSlug ||
+      toMediaSlug(m.id, m.slug) === normalizedSlug ||
+      String(m.id) === String(slugOrId) ||
+      (tmdbMovieId && String(m.id) === tmdbMovieId)
   );
 
   if (matched) {
-    return matched;
+    return normalizeMovie(matched);
   }
 
-  // If numeric ID or leading `<tmdbId>-<slug>` with TMDB enabled
-  const leadingIdMatch = String(slugOrId).match(/^(\d+)(?:-|$)/);
-  const tmdbMovieId = leadingIdMatch?.[1];
   if (TMDB_API_KEY && tmdbMovieId) {
     const tmdbData = await fetchFromTMDB<Record<string, unknown>>(`/movie/${tmdbMovieId}`, {
       append_to_response: 'credits,videos,similar',
@@ -240,7 +263,7 @@ export async function getMovieDetails(slugOrId: string | number): Promise<Movie 
       return {
         id: tmdbData.id as number,
         title: (tmdbData.title as string) || '',
-        slug: slugify(tmdbData.title as string),
+        slug: toMediaSlug(tmdbData.id as number, (tmdbData.title as string) || String(slugOrId)),
         overview: (tmdbData.overview as string) || '',
         posterPath: tmdbData.poster_path ? `https://image.tmdb.org/t/p/w500${tmdbData.poster_path}` : '',
         backdropPath: tmdbData.backdrop_path ? `https://image.tmdb.org/t/p/w1280${tmdbData.backdrop_path}` : '',
@@ -264,21 +287,26 @@ export async function getMovieDetails(slugOrId: string | number): Promise<Movie 
   const loose = CURATED_MOVIES.find((m) =>
     m.title.toLowerCase().includes(normalizedSlug.replace(/-/g, ' '))
   );
-  return loose || null;
+  return loose ? normalizeMovie(loose) : null;
 }
 
 export async function getSeriesDetails(slugOrId: string | number): Promise<Series | null> {
   const normalizedSlug = String(slugOrId).toLowerCase();
+  const leadingIdMatch = String(slugOrId).match(/^(\d+)(?:-|$)/);
+  const tmdbSeriesId = leadingIdMatch?.[1];
+
   const matched = CURATED_SERIES.find(
-    (s) => s.slug === normalizedSlug || String(s.id) === String(slugOrId)
+    (s) =>
+      s.slug === normalizedSlug ||
+      toMediaSlug(s.id, s.slug) === normalizedSlug ||
+      String(s.id) === String(slugOrId) ||
+      (tmdbSeriesId && String(s.id) === tmdbSeriesId)
   );
 
   if (matched) {
-    return matched;
+    return normalizeSeries(matched);
   }
 
-  const leadingIdMatch = String(slugOrId).match(/^(\d+)(?:-|$)/);
-  const tmdbSeriesId = leadingIdMatch?.[1];
   if (TMDB_API_KEY && tmdbSeriesId) {
     const tmdbData = await fetchFromTMDB<Record<string, unknown>>(`/tv/${tmdbSeriesId}`, {
       append_to_response: 'credits,videos,similar',
@@ -309,7 +337,7 @@ export async function getSeriesDetails(slugOrId: string | number): Promise<Serie
       return {
         id: tmdbData.id as number,
         title: (tmdbData.name as string) || '',
-        slug: slugify(tmdbData.name as string),
+        slug: toMediaSlug(tmdbData.id as number, (tmdbData.name as string) || String(slugOrId)),
         overview: (tmdbData.overview as string) || '',
         posterPath: tmdbData.poster_path ? `https://image.tmdb.org/t/p/w500${tmdbData.poster_path}` : '',
         backdropPath: tmdbData.backdrop_path ? `https://image.tmdb.org/t/p/w1280${tmdbData.backdrop_path}` : '',
@@ -331,7 +359,7 @@ export async function getSeriesDetails(slugOrId: string | number): Promise<Serie
   const loose = CURATED_SERIES.find((s) =>
     s.title.toLowerCase().includes(normalizedSlug.replace(/-/g, ' '))
   );
-  return loose || null;
+  return loose ? normalizeSeries(loose) : null;
 }
 
 export async function getSimilarMovies(movie: Movie, count = 8): Promise<Movie[]> {
@@ -372,7 +400,7 @@ export async function getSimilarMovies(movie: Movie, count = 8): Promise<Movie[]
     .map((x) => x.item);
 
   for (const m of rankedCurated) {
-    if (!candidates.has(String(m.id))) candidates.set(String(m.id), m);
+    if (!candidates.has(String(m.id))) candidates.set(String(m.id), normalizeMovie(m));
   }
 
   return Array.from(candidates.values()).slice(0, count);
@@ -416,7 +444,7 @@ export async function getSimilarSeries(series: Series, count = 8): Promise<Serie
     .map((x) => x.item);
 
   for (const s of rankedCurated) {
-    if (!candidates.has(String(s.id))) candidates.set(String(s.id), s);
+    if (!candidates.has(String(s.id))) candidates.set(String(s.id), normalizeSeries(s));
   }
 
   return Array.from(candidates.values()).slice(0, count);
@@ -431,16 +459,17 @@ export function searchLocalContent(query: string): SearchResultItem[] {
   // Movies
   for (const m of CURATED_MOVIES) {
     if (m.title.toLowerCase().includes(q) || m.genres.some((g) => g.toLowerCase().includes(q))) {
+      const fullSlug = toMediaSlug(m.id, m.slug);
       results.push({
         id: m.id,
         title: m.title,
-        slug: m.slug,
+        slug: fullSlug,
         type: 'movie',
         year: m.year,
         category: m.genres.slice(0, 2).join(', '),
         rating: m.rating,
         image: m.posterPath,
-        url: `/movies/${m.slug}`,
+        url: `/movies/${fullSlug}`,
       });
     }
   }
@@ -448,16 +477,17 @@ export function searchLocalContent(query: string): SearchResultItem[] {
   // Series
   for (const s of CURATED_SERIES) {
     if (s.title.toLowerCase().includes(q) || s.genres.some((g) => g.toLowerCase().includes(q))) {
+      const fullSlug = toMediaSlug(s.id, s.slug);
       results.push({
         id: s.id,
         title: s.title,
-        slug: s.slug,
+        slug: fullSlug,
         type: 'series',
         year: s.year,
         category: s.genres.slice(0, 2).join(', '),
         rating: s.rating,
         image: s.posterPath,
-        url: `/series/${s.slug}`,
+        url: `/series/${fullSlug}`,
       });
     }
   }

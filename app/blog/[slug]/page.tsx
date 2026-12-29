@@ -141,8 +141,12 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
         {/* Article Body */}
         <div className="prose max-w-none text-slate-700 leading-relaxed space-y-6 text-sm sm:text-base border-b border-slate-200 pb-12 prose-headings:text-slate-900 prose-headings:font-black prose-a:text-[#551e90] hover:prose-a:underline prose-strong:text-slate-900 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:border [&_img]:border-slate-200 [&_img]:my-6 [&_figure]:my-6 [&_figure]:max-w-full">
           <div
-            className="text-slate-800 space-y-4"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            className="blog-article-content text-slate-800 space-y-4"
+            dangerouslySetInnerHTML={{
+              __html: post.content
+                .replace(/<table(\s|>)/gi, '<div class="blog-table-wrap"><table$1')
+                .replace(/<\/table>/gi, '</table></div>'),
+            }}
           />
         </div>
 
@@ -163,7 +167,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
               href="/pricing"
               className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#551e90] to-[#6a3ba2] hover:from-[#6a3ba2] hover:to-[#7b49b8] text-white font-black text-xs sm:text-sm text-center shadow-lg shadow-[#551e90]/25 transition-transform hover:scale-105"
             >
-              View Pricing (From $10.99)
+              Best Offer: $67/yr ($5.58/mo)
             </Link>
             <a
               href={`${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent('Hello iptvltd, I read your guide and want to subscribe')}`}

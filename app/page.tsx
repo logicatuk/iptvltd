@@ -2,9 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { constructMetadata } from '@/lib/seo';
-import { getFaqSchema, getProductSchema } from '@/lib/schema';
+import { getProductSchema } from '@/lib/schema';
 import { getCatalogMovies, getCatalogSeries } from '@/lib/tmdb';
-import { TRANSLATIONS } from '@/lib/i18n/translations';
 
 export const metadata: Metadata = constructMetadata({
   title: 'iptvltd — Premium USA, UK & Global 4K IPTV Streaming Service',
@@ -15,14 +14,6 @@ export const metadata: Metadata = constructMetadata({
 
 export default async function HomePage() {
   const productSchema = getProductSchema();
-  const homeFaqSchema = getFaqSchema(
-    TRANSLATIONS.en.homeConversion.faqs.map((item, idx) => ({
-      id: `home-faq-${idx}`,
-      question: item.q,
-      answer: item.a,
-      category: 'General',
-    }))
-  );
   const [movies, series] = await Promise.all([getCatalogMovies(), getCatalogSeries()]);
 
   return (
@@ -30,10 +21,6 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
       />
       <HomeClient initialMovies={movies} initialSeries={series} />
     </>

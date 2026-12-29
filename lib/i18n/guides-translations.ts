@@ -51,7 +51,7 @@ export const GUIDES_PAGE_I18N: Record<SupportedLanguage, GuidesPageTexts> = {
     needHelpTitle: 'هل تحتاج إلى مساعدة في التفعيل؟',
     needHelpDesc:
       'فريق الدعم الفني المغربي لدى iptvltd متواجد 7/7 عبر واتساب لمساعدتك في إدخال الكود خطوة بخطوة وتشغيل القنوات فوراً.',
-    subscribeCta: 'عرض باقات الاشتراك (ابتداءً من $10.99)',
+    subscribeCta: 'أفضل عرض: باقة السنة $67 ($5.58/شهرياً)',
     whatsappCta: 'تفعيل فوري عبر واتساب',
     breadcrumbsGuides: 'طرق التشغيل',
   },
@@ -78,7 +78,7 @@ export const GUIDES_PAGE_I18N: Record<SupportedLanguage, GuidesPageTexts> = {
     needHelpTitle: 'Besoin d’aide pour la configuration ?',
     needHelpDesc:
       'Notre assistance technique iptvltd est joignable 7j/7 sur WhatsApp pour vous guider pas à pas et activer votre abonnement en direct.',
-    subscribeCta: 'Voir les formules (Dès $10.99)',
+    subscribeCta: 'Meilleure Offre : 1 An à $67 ($5.58/mois)',
     whatsappCta: 'Assistance WhatsApp Directe',
     breadcrumbsGuides: 'Guides d’installation',
   },
@@ -105,7 +105,7 @@ export const GUIDES_PAGE_I18N: Record<SupportedLanguage, GuidesPageTexts> = {
     needHelpTitle: 'Need Immediate Setup Assistance?',
     needHelpDesc:
       'Our dedicated iptvltd support team is available 7/7 on WhatsApp to guide you through activation and get your 4K channels streaming immediately.',
-    subscribeCta: 'View Pricing Plans (From $10.99)',
+    subscribeCta: 'Best Offer: 1 Year at $67 ($5.58/mo)',
     whatsappCta: 'Instant WhatsApp Support',
     breadcrumbsGuides: 'Installation Guides',
   },
@@ -132,7 +132,7 @@ export const GUIDES_PAGE_I18N: Record<SupportedLanguage, GuidesPageTexts> = {
     needHelpTitle: '¿Necesitas ayuda con la instalación?',
     needHelpDesc:
       'El equipo de soporte de iptvltd está disponible los 7 días de la semana en WhatsApp para guiarte en cada paso.',
-    subscribeCta: 'Ver Planes (Desde $10.99)',
+    subscribeCta: 'Mejor Oferta: 1 Año por $67 ($5.58/mes)',
     whatsappCta: 'Soporte Inmediato por WhatsApp',
     breadcrumbsGuides: 'Guías de instalación',
   },
@@ -159,7 +159,7 @@ export const GUIDES_PAGE_I18N: Record<SupportedLanguage, GuidesPageTexts> = {
     needHelpTitle: 'Hai bisogno di supporto per la configurazione?',
     needHelpDesc:
       'Il team di supporto tecnico iptvltd è disponibile 7 giorni su 7 su WhatsApp per guidarti passo dopo passo nell’attivazione.',
-    subscribeCta: 'Vedi i Piani (Da $10.99)',
+    subscribeCta: 'Migliore Offerta: 1 Anno a $67 ($5.58/mese)',
     whatsappCta: 'Supporto WhatsApp Diretto',
     breadcrumbsGuides: 'Guide di installazione',
   },

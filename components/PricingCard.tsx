@@ -100,12 +100,26 @@ export default function PricingCard({ plan, onSelectPlan }: PricingCardProps) {
   };
 
   const getBadgeLabel = () => {
-    if (plan.isPopular) return t.common.popular;
-    if (lang === 'ar') return plan.periodMonths === 1 ? 'وصول مرن' : 'أفضل قيمة';
-    if (lang === 'fr') return plan.periodMonths === 1 ? 'Accès Flexible' : 'Meilleure Offre';
-    if (lang === 'es') return plan.periodMonths === 1 ? 'Acceso Flexible' : 'Mejor Oferta';
-    if (lang === 'it') return plan.periodMonths === 1 ? 'Accesso Flessibile' : 'Migliore Offerta';
+    if (plan.periodMonths === 12) {
+      if (lang === 'ar') return 'أفضل عرض';
+      if (lang === 'fr') return 'Meilleure Offre';
+      if (lang === 'es') return 'Mejor Oferta';
+      if (lang === 'it') return 'Migliore Offerta';
+      return 'Best Offer';
+    }
+    if (lang === 'ar') return plan.periodMonths === 1 ? 'وصول مرن' : 'قيمة رائعة';
+    if (lang === 'fr') return plan.periodMonths === 1 ? 'Accès Flexible' : 'Économie';
+    if (lang === 'es') return plan.periodMonths === 1 ? 'Acceso Flexible' : 'Ahorro';
+    if (lang === 'it') return plan.periodMonths === 1 ? 'Accesso Flessibile' : 'Risparmio';
     return plan.badge;
+  };
+
+  const getPopularBanner = () => {
+    if (lang === 'ar') return 'أفضل عرض • وفر 49%';
+    if (lang === 'fr') return 'MEILLEURE OFFRE • -49%';
+    if (lang === 'es') return 'MEJOR OFERTA • AHORRA 49%';
+    if (lang === 'it') return 'MIGLIORE OFFERTA • -49%';
+    return 'BEST OFFER • SAVE 49%';
   };
 
   const features = getFeatures();
@@ -114,15 +128,15 @@ export default function PricingCard({ plan, onSelectPlan }: PricingCardProps) {
     <div
       className={`relative flex flex-col rounded-2xl bg-white transition-all duration-300 ${
         plan.isPopular
-          ? 'border-2 border-emerald-500 shadow-2xl shadow-emerald-500/20 lg:-translate-y-2'
-          : 'border border-slate-200 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/10'
+          ? 'border-2 border-[#6a3ba2] shadow-2xl shadow-[#6a3ba2]/20 lg:-translate-y-2'
+          : 'border border-slate-200 hover:border-[#6a3ba2]/45 hover:shadow-lg hover:shadow-[#6a3ba2]/10'
       } p-6 sm:p-7`}
     >
-      {/* Popular / Best Value Badge */}
+      {/* Best Offer Ribbon */}
       {plan.isPopular && (
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#6a3ba2] to-[#8d5cc9] text-white text-[11px] font-black uppercase tracking-wider py-1 px-4 rounded-full shadow-lg shadow-[#6a3ba2]/50 flex items-center gap-1.5 whitespace-nowrap">
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#551e90] to-[#7c4dbd] text-white text-[11px] font-black uppercase tracking-wider py-1 px-4 rounded-full shadow-lg shadow-[#551e90]/40 flex items-center gap-1.5 whitespace-nowrap">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>{t.common.bestValue}</span>
+          <span>{getPopularBanner()}</span>
         </div>
       )}
 
@@ -130,7 +144,13 @@ export default function PricingCard({ plan, onSelectPlan }: PricingCardProps) {
       <div className="mb-6">
         <div className="flex items-center justify-between gap-2 mb-2">
           <h3 className="text-xl font-black text-slate-900 tracking-tight">{getPlanName()}</h3>
-          <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-amber-600">
+          <span
+            className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+              plan.isPopular
+                ? 'bg-[#551e90]/10 text-[#551e90]'
+                : 'bg-slate-100 text-slate-600'
+            }`}
+          >
             {getBadgeLabel()}
           </span>
         </div>
@@ -144,13 +164,23 @@ export default function PricingCard({ plan, onSelectPlan }: PricingCardProps) {
       {/* Price Block */}
       <div className="mb-6 pb-6 border-b border-slate-200">
         <div className="flex items-baseline gap-1">
-          <span className="text-2xl sm:text-3xl font-black text-[#6a3ba2]">{price.symbol}</span>
+          <span className="text-2xl sm:text-3xl font-black text-[#551e90]">{price.symbol}</span>
           <span className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">{price.amount}</span>
+          {plan.periodMonths === 12 && (
+            <span className="ml-1.5 text-xs font-bold text-slate-500">/ {lang === 'ar' ? 'سنة' : lang === 'fr' ? 'an' : lang === 'es' ? 'año' : lang === 'it' ? 'anno' : 'year'}</span>
+          )}
         </div>
         <p className="text-xs text-slate-600 mt-1.5 font-medium">
-          {plan.monthlyEquivalentUsd && plan.periodMonths > 1
-            ? `$${plan.monthlyEquivalentUsd.toFixed(2)}/mo • ${getBillingLabel()}`
-            : getBillingLabel()}
+          {plan.monthlyEquivalentUsd && plan.periodMonths > 1 ? (
+            <>
+              <span className="font-extrabold text-[#551e90]">
+                Only ${plan.monthlyEquivalentUsd.toFixed(2)}/mo
+              </span>{' '}
+              • {getBillingLabel()}
+            </>
+          ) : (
+            getBillingLabel()
+          )}
         </p>
       </div>
 
@@ -158,7 +188,7 @@ export default function PricingCard({ plan, onSelectPlan }: PricingCardProps) {
       <ul className="space-y-3 mb-8 flex-1 text-xs sm:text-sm">
         {features.map((feature, idx) => (
           <li key={idx} className="flex items-start gap-2.5 text-slate-800">
-            <Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+            <Check className="w-4 h-4 text-[#551e90] flex-shrink-0 mt-0.5" />
             <span className="leading-snug">{feature}</span>
           </li>
         ))}
@@ -169,15 +199,15 @@ export default function PricingCard({ plan, onSelectPlan }: PricingCardProps) {
         onClick={() => onSelectPlan(plan)}
         className={`w-full py-3.5 px-4 rounded-xl font-black text-sm transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer ${
           plan.isPopular
-            ? 'bg-gradient-to-r from-[#6a3ba2] to-[#8d5cc9] hover:from-[#7c4dbd] hover:to-[#9b6fd1] text-white shadow-[#6a3ba2]/35 hover:scale-[1.02]'
-            : 'bg-[#ededed] hover:bg-[#6e3da291] text-slate-900 hover:text-white border border-slate-300 hover:border-[#6a3ba2]'
+            ? 'bg-gradient-to-r from-[#551e90] to-[#7c4dbd] hover:from-[#6a3ba2] hover:to-[#8d5cc9] text-white shadow-[#551e90]/35 hover:scale-[1.02]'
+            : 'bg-[#ededed] hover:bg-[#551e90] text-slate-900 hover:text-white border border-slate-300 hover:border-[#551e90]'
         }`}
       >
         <span>{t.pricing.selectPlan}</span>
       </button>
 
       <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-600 mt-3 font-medium">
-        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+        <ShieldCheck className="w-3.5 h-3.5 text-[#551e90]" />
         <span>{t.common.instantActivation}</span>
       </div>
     </div>

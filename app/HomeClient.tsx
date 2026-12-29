@@ -10,6 +10,7 @@ import {
   Zap,
   ArrowRight,
   Smartphone,
+  Tv,
   Star,
   ChevronRight,
   Flame,
@@ -284,7 +285,59 @@ export default function HomePage({
         ))}
       </ContentRow>
 
-      {/* 6. CHOOSE YOUR STREAMING PLAN */}
+      {/* 5.5 HOW IT WORKS (3 SIMPLE STEPS) */}
+      <section className="py-12 sm:py-16 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#551e90]/10 border border-[#551e90]/20 text-xs font-bold text-[#551e90]">
+              <Zap className="w-3.5 h-3.5" />
+              <span>{t.homeConversion.howItWorksBadge}</span>
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              {t.homeConversion.howItWorksTitle}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              {t.homeConversion.howItWorksSubtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                title: t.homeConversion.step1Title,
+                desc: t.homeConversion.step1Desc,
+                icon: Sparkles,
+              },
+              {
+                title: t.homeConversion.step2Title,
+                desc: t.homeConversion.step2Desc,
+                icon: Zap,
+              },
+              {
+                title: t.homeConversion.step3Title,
+                desc: t.homeConversion.step3Desc,
+                icon: Tv,
+              },
+            ].map((step, i) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-[#ededed]/60 border border-slate-200 space-y-3 hover:border-[#551e90]/35 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#551e90] text-white flex items-center justify-center shadow-md shadow-[#551e90]/25">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-extrabold text-slate-900">{step.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{step.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CHOOSE YOUR STREAMING PLAN (1-YEAR BEST OFFER & 1-MONTH) */}
       <section id="pricing" className="py-16 sm:py-20 bg-[#ededed] border-t border-slate-300/70 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
@@ -308,19 +361,21 @@ export default function HomePage({
             </div>
           </div>
 
-          {/* Pricing Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PRICING_PLANS.map((basePlan) => {
-              const plan = getPlanForConnections(basePlan, connections);
-              return (
-                <PricingCard
-                  key={`${plan.id}-${connections}`}
-                  plan={plan}
-                  currency={currency}
-                  onSelectPlan={(p) => setSelectedPlan(p)}
-                />
-              );
-            })}
+          {/* 2-Card Spotlight: 1-Year Best Offer First + 1-Month Flexible */}
+          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 sm:gap-8 items-stretch pt-3">
+            {PRICING_PLANS.filter((p) => p.id === 'plan-12m' || p.id === 'plan-1m')
+              .sort((a, b) => b.periodMonths - a.periodMonths)
+              .map((basePlan) => {
+                const plan = getPlanForConnections(basePlan, connections);
+                return (
+                  <PricingCard
+                    key={`${plan.id}-${connections}`}
+                    plan={plan}
+                    currency={currency}
+                    onSelectPlan={(p) => setSelectedPlan(p)}
+                  />
+                );
+              })}
           </div>
 
           {/* Logical Payment Badges Strip placed directly under Pricing */}

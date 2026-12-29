@@ -132,11 +132,11 @@ export const CONNECTION_PRICING_MATRIX: Record<
     5: { priceUsd: 150.65, monthlyUsd: 25.11, badge: 'Save 22%' },
   },
   'plan-12m': {
-    1: { priceUsd: 67, monthlyUsd: 5.58, badge: 'Save 36%' },
-    2: { priceUsd: 117.78, monthlyUsd: 9.82, badge: 'Save 36%' },
-    3: { priceUsd: 161.67, monthlyUsd: 13.47, badge: 'Save 36%' },
-    4: { priceUsd: 205.56, monthlyUsd: 17.13, badge: 'Save 36%' },
-    5: { priceUsd: 249.45, monthlyUsd: 20.79, badge: 'Save 36%' },
+    1: { priceUsd: 67, monthlyUsd: 5.58, badge: 'Best Offer • Save 49%' },
+    2: { priceUsd: 117.78, monthlyUsd: 9.82, badge: 'Best Offer • Save 50%' },
+    3: { priceUsd: 161.67, monthlyUsd: 13.47, badge: 'Best Offer • Save 50%' },
+    4: { priceUsd: 205.56, monthlyUsd: 17.13, badge: 'Best Offer • Save 50%' },
+    5: { priceUsd: 249.45, monthlyUsd: 20.79, badge: 'Best Offer • Save 50%' },
   },
 };
 
@@ -241,7 +241,7 @@ export const PRICING_PLANS: PricingPlan[] = [
   },
   {
     id: 'plan-12m',
-    name: '12 Months',
+    name: '1 Year',
     periodMonths: 12,
     billingPeriodLabel: 'billed annually',
     priceMad: 670,
@@ -251,10 +251,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthlyEquivalentUsd: 5.58,
     devicesCount: 1,
     isPopular: true,
-    badge: 'Save 36%',
+    badge: 'Best Offer • Save 49%',
     features: [
-      'All 6-Month Plan Features',
-      'Save 36% • Best Annual Value',
+      'All 1-Month Features Included',
+      'Best Annual Offer ($5.58/mo • Save 49%)',
       '1 Concurrent Connection',
       'Premium 4K HDR & Dolby Audio Streams',
       'Dedicated High-Bandwidth Node',
@@ -262,7 +262,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Free Playlist Migration & Updates',
       'VIP Priority Support & Instant Activation',
     ],
-    ctaLabel: 'Get 12 Months Plan',
+    ctaLabel: 'Get 1 Year Best Offer',
   },
 ];
 

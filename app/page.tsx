@@ -8,7 +8,7 @@ import { getCatalogMovies, getCatalogSeries } from '@/lib/tmdb';
 export const metadata: Metadata = constructMetadata({
   title: 'iptvltd — Premium USA, UK & Global 4K IPTV Streaming Service',
   description:
-    'Cut cable bills by 85%. Stream 25,000+ live channels and 120,000+ 4K VOD movies & series across Fire TV, Smart TVs, Apple TV, Android, and mobile. 24-hour free trial & plans from $10.99.',
+    'Cut cable bills by 85%. Stream 25,000+ live channels and 120,000+ 4K VOD movies & series across Fire TV, Smart TVs, Apple TV, Android, and mobile. 24-hour free trial & 1-Year Best Offer at $67/yr ($5.58/mo).',
   canonical: '/',
 });
 

@@ -9,7 +9,7 @@ import { constructMetadata } from '@/lib/seo';
 export const metadata: Metadata = constructMetadata({
   title: '300+ IPTV Guides, Smart TV Setup & Streaming Tutorials | iptvltd',
   description:
-    'Comprehensive library of 300+ technical IPTV guides, Firestick & Smart TV setup tutorials, M3U & Xtream Codes login, EPG XMLTV setup, anti-buffering optimization, and 4K streaming tutorials.',
+    'Browse 400+ IPTV setup guides, Firestick & Smart TV tutorials, TiviMate & IBO Player tips, 2026 series/film reviews, and anti-buffering optimization.',
   canonical: '/blog',
 });
 

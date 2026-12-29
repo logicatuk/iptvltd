@@ -6,7 +6,7 @@ import FreeTrialClient from './FreeTrialClient';
 export const metadata: Metadata = constructMetadata({
   title: 'Free IPTV Trial 24-Hour: Instant Test on Firestick, Smart TV & Android',
   description:
-    'Claim your instant 24-hour IPTV free trial. Test 25,000+ live 4K channels, NFL Sunday Ticket, NBA, and 120,000+ VOD movies with zero commitment. No credit card required.',
+    'Claim your free 24-hour IPTV trial with instant setup. Test 47,000+ live 4K channels, NFL, NBA & 120,000+ VOD on Firestick or Smart TV. No card needed.',
   canonical: '/free-trial',
   ogImage: '/logo-transparent.png',
 });

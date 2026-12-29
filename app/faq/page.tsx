@@ -9,7 +9,7 @@ import { SITE_CONFIG } from '@/lib/config';
 export const metadata: Metadata = constructMetadata({
   title: 'Frequently Asked Questions (FAQ) & Help Center',
   description:
-    'Answers to common questions about iptvltd subscriptions, multi-connection plans, Fire TV & Smart TV installation, payments, troubleshooting, and reseller panels.',
+    'Quick answers on iptvltd plans, 1–5 simultaneous connections, Firestick & Smart TV setup, accepted payments, refund policy, and buffering fixes.',
   canonical: '/faq',
 });
 

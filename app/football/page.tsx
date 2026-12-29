@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/config';
 export const metadata: Metadata = constructMetadata({
   title: 'Live Football & Sports Center — Schedules, Channels & 4K Streams',
   description:
-    'Watch live Premier League, Champions League, La Liga, Serie A, NBA, NFL, and UFC events in uncompressed 4K UHD with zero-buffer sports streams and full match schedules.',
+    'Stream live NFL, NBA, Premier League, Champions League, La Liga, Serie A & UFC PPV in 4K 60FPS with full live schedules and anti-freeze CDN routing.',
   canonical: '/football',
 });
 

@@ -3,6 +3,14 @@ import { SITE_CONFIG } from './config';
 
 const APP_URL = SITE_CONFIG.url;
 
+function clampMetaDescription(raw?: string): string {
+  const text = (raw || SITE_CONFIG.description).replace(/\s+/g, ' ').trim();
+  if (text.length <= 158) return text;
+  const cut = text.slice(0, 155);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 120 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:!?-]+$/, '')}...`;
+}
+
 export function constructMetadata({
   title,
   description,
@@ -19,7 +27,7 @@ export function constructMetadata({
   const cleanTitle = title
     ? title.replace(new RegExp(`\\s*\\|\\s*${SITE_CONFIG.name}.*`, 'i'), '').trim()
     : `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`;
-  const fullDescription = description || SITE_CONFIG.description;
+  const fullDescription = clampMetaDescription(description);
   const canonicalUrl = canonical
     ? `${APP_URL}${canonical.startsWith('/') ? canonical : `/${canonical}`}`
     : APP_URL;

@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/config';
 export const metadata: Metadata = constructMetadata({
   title: 'IPTV Reseller Program & Partner Panel — Credit Packages',
   description:
-    'Launch your own IPTV streaming business with iptvltd. Dedicated reseller control panel, instant credit top-ups, trial line generator, and 24/7 partner engineering support.',
+    'Start your IPTV reseller business with iptvltd. Instant credit panel, 24H trial generator, multi-screen lines, and 24/7 partner engineering support.',
   canonical: '/resellers',
 });
 

@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/config';
 export const metadata: Metadata = constructMetadata({
   title: 'Contact Support — 24/7 WhatsApp & Email Assistance',
   description:
-    'Contact iptvltd customer support by email (Support@iptvltd.com), phone (+1-689-256-4737), or WhatsApp for instant activation, setup help, billing, and technical support.',
+    'Contact iptvltd 24/7 support by WhatsApp (+1-689-256-4737), email (Support@iptvltd.com), or ticket for activation, Smart TV setup, and billing help.',
   canonical: '/contact',
 });
 

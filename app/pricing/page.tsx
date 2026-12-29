@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/config';
 export const metadata: Metadata = constructMetadata({
   title: 'IPTV Pricing Plans (1 to 5 Connections) — Transparent USD Plans',
   description:
-    'Compare iptvltd 1-month, 3-month, 6-month, and 12-month IPTV plans for 1 to 5 simultaneous connections starting at $10.99. Instant activation, 4K UHD & anti-freeze servers.',
+    'Compare iptvltd 1-month and 1-year plans for 1 to 5 simultaneous connections. Save 49% with our $67/yr ($5.58/mo) Best Offer, 4K UHD & instant activation.',
   canonical: '/pricing',
 });
 

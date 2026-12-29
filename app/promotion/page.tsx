@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/config';
 export const metadata: Metadata = constructMetadata({
   title: 'End-of-Year & New Year IPTV Promotion — Up to +3 Months Free',
   description:
-    'Claim our limited End-of-Year & New Year 4K IPTV promotion: get 1 Year + 2 Bonus Months FREE (14 months total) for $67 ($4.79/mo) across Firestick, Smart TV, and Apple TV.',
+    'End-of-Year & New Year 4K IPTV Deal: get 1 Year + 2 Bonus Months FREE (14 months total) for $67 ($4.79/mo) across Firestick, Smart TV & Apple TV.',
   canonical: '/promotion',
 });
 

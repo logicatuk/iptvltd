@@ -6,7 +6,7 @@ import ChannelsClient from './ChannelsClient';
 export const metadata: Metadata = constructMetadata({
   title: 'International IPTV Channels List — 20 Countries & 47,000+ Live Channels',
   description:
-    'Browse 47,000+ live 4K international & local TV channels across 20 countries: USA (9,800), UK (4,100), Canada (3,800), India (3,600), Germany (3,000), France, Spain, Italy, Arab nations & LATAM.',
+    'Explore 47,000+ live 4K international & local TV channels across 20 countries: USA (9,800), UK (4,100), Canada (3,800), India, Europe, MENA & LATAM.',
   canonical: '/channels',
   ogImage: '/og-image.png',
 });

@@ -7,7 +7,7 @@ import AboutClient from '@/components/AboutClient';
 export const metadata: Metadata = constructMetadata({
   title: 'About Us | iptvltd — Next-Gen 4K Live TV & Premium Streaming',
   description:
-    'Learn about iptvltd: our dedicated 10Gbps North American edge infrastructure, anti-buffer streaming technology, and 24/7 dedicated customer support across the USA and worldwide.',
+    'About iptvltd: 10Gbps North American & European 4K streaming infrastructure, anti-freeze technology, and 24/7 live technical support worldwide.',
   canonical: '/about',
 });
 

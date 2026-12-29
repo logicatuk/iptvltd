@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    'Experience uncompressed 4K UHD streaming with iptvltd. Over 25,000+ live USA and worldwide channels, NFL, NBA, MLB, Premier League, live PPV, and 120,000+ VOD movies & series. Instant setup in under 5 minutes.',
+    'Stream 47,000+ live USA & global 4K channels, NFL, NBA, Premier League, and 120,000+ VOD movies & series on any device with instant 5-minute setup.',
   keywords: [
     'iptvltd',
     'iptvltd.com',

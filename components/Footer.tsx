@@ -129,6 +129,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/promotion" className="hover:text-[#5b318d] font-semibold text-[#551e90] transition-colors flex items-center gap-1.5">
+                  <span>Year-End Deals (+2 Mos Free)</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/channels" className="hover:text-slate-900 transition-colors">
                   Channels Directory (25k+)
                 </Link>

@@ -48,6 +48,7 @@ ${SITE_CONFIG.name} provides 4K UHD & FHD IPTV streaming across the United State
 ## Key Pages
 - [Home](${baseUrl}): Overview, device compatibility, featured movies/series, and live pricing.
 - [Pricing & Plans](${baseUrl}/pricing): 1-month, 3-month, 6-month, and 12-month plans across 1 to 5 simultaneous connections in USD ($).
+- [End-of-Year & New Year Promotion](${baseUrl}/promotion): Limited-time bonus deals (+2 free months on 1-year plans: 14 months total for $67 / $4.79/mo).
 - [24-Hour Free Trial](${baseUrl}/free-trial): Test line provisioning for Firestick, Smart TV, Apple TV, Android TV, and mobile.
 - [Channel Directory](${baseUrl}/channels): Searchable lineup of 25,000+ US, UK, Canada, Sports, News, and international channels.
 - [Live TV & EPG](${baseUrl}/live-tv): Real-time EPG schedules across UK, US, and global channels.
